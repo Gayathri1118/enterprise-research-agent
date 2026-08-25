@@ -19,7 +19,7 @@ def generate_text(prompt: str) -> str:
     response = requests.post(
         OLLAMA_URL,
         json=payload,
-        timeout=120
+        timeout=300
     )
 
     response.raise_for_status()

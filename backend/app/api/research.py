@@ -13,6 +13,9 @@ from ..services.source_extractor import extract_source_content
 from ..services.finding_extractor import extract_findings
 from ..services.research_synthesizer import generate_research_analysis
 from ..services.evidence_analyzer import analyze_evidence
+from ..services.autonomous_research_runner import (
+    run_autonomous_research_project
+)
 
 router = APIRouter(
     prefix="/research",
@@ -711,3 +714,31 @@ def extract_project_findings_batch(
         "processed_sources": processed_sources,
         "failed_sources": failed_sources
     }
+
+@router.post("/{project_id}/autonomous-research")
+def run_project_autonomous_research(
+    project_id: int,
+    db: Session = Depends(get_db)
+):
+    """
+    Run autonomous evidence-driven research for a project.
+
+    The agent:
+    1. analyzes existing findings
+    2. detects evidence gaps
+    3. generates targeted queries
+    4. searches for new sources
+    5. evaluates candidates
+    6. stores accepted sources
+    7. extracts source content
+    8. extracts new findings
+    9. repeats the research process
+    10. returns the final evidence analysis
+    """
+
+    result = run_autonomous_research_project(
+        project_id=project_id,
+        db=db
+    )
+
+    return result
